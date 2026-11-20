@@ -2,8 +2,8 @@
 module MUX_BIN_5B(
 	input Control_Signal, 
 	//Entradas genericas de 5 bits
-	input [4:0] data0, //dataAlu
-	input [4:0] data1, //dataMem
+	input [4:0] data0, //rt
+	input [4:0] data1, //rd
 	output reg [4:0] dataOut
 	);
 	

@@ -3,6 +3,7 @@ module Registers( //Registros de proposito general
     input reset,
     input [4:0] AR1,//rt
     input [4:0] AR2,//rs
+    //En el datapath I, Address Write indica el registro destino
     input [4:0] AW,//rd
     input [31:0] DW,
     //Recibe la señal de memWrite/Control

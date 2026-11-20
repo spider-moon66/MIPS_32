@@ -28,6 +28,46 @@ module Control_Unit(
 			ALUOp = 2'b10;
 			ALUSrc = 1'b0;
 			end
+
+		//Load word
+			6'd35: begin
+				RegDst = 1'b0;
+				RegWrite = 1'b1;
+				Branch = 1'b0;
+				MemWrite = 1'b0;
+				MemRead = 1'b1;
+				//Se conecta al mux de 32 bits que selecciona entre la salida de la ALU o la lectura de memoria
+				MemToReg = 1'b1;
+				ALUOp = 2'b00;
+				//Se conecta al mux de 32 bits que selecciona entre rt(DR2) o el inmediato extendido
+				ALUSrc = 1'b01;
+			end
+		//Store word
+			6'd43: begin
+				RegDst = 1'b0;
+				RegWrite = 1'b0;
+				Branch = 1'b0;
+				//Enabler, se conecta con el puerto Write Enable de la memoria generica
+				MemWrite = 1'b1;
+				MemRead = 1'b0;
+				//Se conecta al mux de 32 bits que selecciona entre la salida de la ALU o la lectura de memoria
+				MemToReg = 1'b1;
+				ALUOp = 2'b00;
+				//Se conecta al mux de 32 bits que selecciona entre rt(DR2) o el inmediato extendido
+				ALUSrc = 1'b01;
+			end
+
+		//Branch equal
+			6'd4: begin
+				RegDst = 1'b0;
+				RegWrite = 1'b0;
+				Branch = 1'b1;
+				MemWrite = 1'b0;
+				MemRead = 1'b0;
+				MemToReg = 1'b0;
+				ALUOp = 2'b01;
+				ALUSrc = 1'b0;
+			end
 			
 			default: begin
 			RegDst = 1'b0;
