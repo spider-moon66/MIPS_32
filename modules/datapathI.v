@@ -24,6 +24,9 @@ module DTPI(
 
     wire [4:0] MUX_REGDST_OUT;
 
+    //ALU Control wires
+    wire [3:0] ALU_CTRL_OUT;
+
     //Las salidas necesarias para el datapath I (inmediate) que incluye las instrucciones: lw, sw, beq, aritmeticas con inmediato
     Control_Unit control(
         .op(opcode),
@@ -49,12 +52,28 @@ module DTPI(
     Registers GP_Registers(
         .clk(clk),
         .AR1(rs),
-        //En este datapath no se podria dejar en 0, pero se deja para futuras implementaciones
+        //En este datapath se podria dejar en 0, pero se deja para futuras implementaciones
         .AR2(Instruction[20:16]),
         .AW(MUX_REGDST_OUT),
-        .DW(),
+        .DW()
     );
 
+
+    ALU_CTRL alu_control(
+        //Se conecta el campo funct de la instrucción pero en este datapath no se utiliza, ya que no se implementan instrucciones tipo R
+        .funct(Instruction[5:0]),
+        //Para todas las instrucciones de tipo I, el ALUOp es 00 (suma) o 01 (resta), por lo que no se utiliza el campo funct
+        .Control_Signal(CU_ALUOp),
+        .aluOP(ALU_CTRL_OUT)
+    );
+
+    MIPSALU alu(
+        .ALUctl(ALU_CTRL_OUT),
+        .A(),
+        .B(),
+        .ALUOut(),
+        .Zero()
+    );
 
 
 endmodule

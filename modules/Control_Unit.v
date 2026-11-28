@@ -9,7 +9,8 @@ module Control_Unit(
 	output reg MemToReg, //Selecciona qué dato se escribe en el registro (ALU RESULTADO o memoria)
 	//Dos bits: "00": Load/Store, "01": Branch, "10: R-TYPE", "11: Invalido/Indefinido", (ver documentación para un mejor desglose)
 	output reg [1:0] ALUOp, //Especifica la operación de ALU o si la operación tiene que ser rescatada de los funct bits
-	output reg ALUSrc //Selecciona el origen del segundo operando (rt o inmediato)
+	output reg ALUSrc, //Selecciona el origen del segundo operando (rt o inmediato)
+	output reg Jump
 	);
 	
 	//decodificador de operaciones
@@ -68,6 +69,19 @@ module Control_Unit(
 				ALUOp = 2'b01;
 				ALUSrc = 1'b0;
 			end
+		
+		//J
+			6'd2: begin
+					RegDst = 1'b0;
+					RegWrite = 1'b0;
+					Branch = 1'b0;
+					MemWrite = 1'b0;
+					MemRead = 1'b0;
+					MemToReg = 1'b0;
+					ALUOp = 2'b00;
+					ALUSrc = 1'b0;
+					Jump = 1'b1;
+				end
 			
 			default: begin
 			RegDst = 1'b0;
@@ -78,6 +92,7 @@ module Control_Unit(
 			MemToReg = 1'b0;
 			ALUOp = 2'b00;
 			ALUSrc = 1'b0;
+			Jump = 1'b0;
 			end
 		endcase
 	end
