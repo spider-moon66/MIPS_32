@@ -15,6 +15,8 @@ module Memory_Data( //memoria génerica de 32 bits
         /*Las palabras de 32 bits se tienen que guardar y cargar en un orden, 
         en este caso, los dos bits menos significativos de los multiplos de 
         4 en binario son 00, asi se impide acceder a mitad de una palabra*/
+        DataOut = 32'b0;
+
         if((LfromM_enable == 1) 
             && (Address[1:0] == 2'b00) 
             && (Address <= 4092))begin
