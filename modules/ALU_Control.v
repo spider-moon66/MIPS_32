@@ -2,12 +2,12 @@ module ALU_CTRL(
 	input [5:0] funct,
 	input [1:0] Control_Signal,
 	output reg [3:0] aluOP);
-	//Nota: se utilizan asignaciones no bloqueantes (<=) porque estamos intentando trabajar con un clk
+
 	always @(*) begin
 		case (Control_Signal)
 		//siempre suma (lw/sw)
 			2'b00 : begin
-				
+				aluOP >= 4'b0010;
 			end
 		//siempre resta (beq)
 			2'b01 : begin

@@ -31,6 +31,7 @@ module DTPI(
 
     //MUX 32B wires
     wire [31:0] MUX_ALUSRC_OUT;
+    wire [31:0] MUX_MEMTOREG_OUT;
 
     //Registers wires
     wire [31:0] DR1_W;
@@ -40,6 +41,12 @@ module DTPI(
     //Alu wires
     wire [31:0] ALU_OUT;
 
+    //Memory data wires
+    wire [31:0] MEM_OUT;
+
+    //Zero wire
+    wire Zero;
+
     //Las salidas necesarias para el datapath I (inmediate) que incluye las instrucciones: lw, sw, beq, aritmeticas con inmediato
     Control_Unit control(
         .op(opcode),
@@ -48,19 +55,18 @@ module DTPI(
         .MemRead(CU_MemRead),
         .MemToReg(CU_MemToReg),
         .ALUSrc(CU_ALUSrc),
-        .branch(CU_Branch),
-        .ALUOp(CU_ALUOp)
+        .ALUOp(CU_ALUOp),
+        .RegDst(CU_RegDst),
+        .Branch(CU_Branch)
     );
 
     MUX_BIN_5B mux_regDst(
         .Control_Signal(CU_RegDst),
         .data0(rt),
         //En este datapath se podria dejar en 0, ya que no se utiliza el campo rd, pero se deja para futuras implementaciones
-        .data1(Instruction[15:11]),
+        .data1(instruction[15:11]),
         .dataOut(MUX_REGDST_OUT)
     );
-
-    
 
     Registers GP_Registers(
         .clk(clk),
@@ -68,16 +74,16 @@ module DTPI(
         //En este datapath se podria dejar en 0, pero se deja para futuras implementaciones
         .AR2(rt),
         .AW(MUX_REGDST_OUT),
-        .DW(),
+        .DW(MUX_MEMTOREG_OUT),
         .DR1(DR1_W),
         //En este datapath se podria dejar en 0, pero se deja para futuras implementaciones
-        .DR2(DR2_W)
+        .DR2(DR2_W),
+        .WE(CU_RegWrite)
     );
-
 
     ALU_CTRL alu_control(
         //Se conecta el campo funct de la instrucción pero en este datapath no se utiliza, ya que no se implementan instrucciones tipo R
-        .funct(Instruction[5:0]),
+        .funct(instruction[5:0]),
         //Para todas las instrucciones de tipo I, el ALUOp es 00 (suma) o 01 (resta), por lo que no se utiliza el campo funct
         .Control_Signal(CU_ALUOp),
         .aluOP(ALU_CTRL_OUT)
@@ -88,7 +94,7 @@ module DTPI(
         .out(SIGN_EXTEND_OUT)
     );
 
-    MUX_32B mux_aluSrc(
+    MUX_BIN_32B mux_aluSrc(
         .Control_Signal(CU_ALUSrc),
         .data0(DR2_W),
         .data1(SIGN_EXTEND_OUT),
@@ -100,7 +106,23 @@ module DTPI(
         .A(DR1_W),
         .B(MUX_ALUSRC_OUT),
         .ALUOut(ALU_OUT),
-        .Zero(0)
+        .Zero(Zero)
+    );
+
+    MUX_BIN_32B mux_MemToReg(
+        .Control_Signal(CU_MemToReg),
+        .data0(ALU_OUT),
+        .data1(MEM_OUT),
+        .dataOut(MUX_MEMTOREG_OUT)
+    );
+
+    Memory_Data memory(
+        .clk(clk),
+        .Address(ALU_OUT),
+        .DataIN(DR2_W),
+        .WtoM_enable(CU_MemWrite),
+        .LfromM_enable(CU_MemRead),
+        .DataOut(MEM_OUT)
     );
 
 
