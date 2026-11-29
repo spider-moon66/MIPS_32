@@ -28,6 +28,7 @@ module Control_Unit(
 			//Caracteristica de las instrucciones tipo R, la operación es determinada por el campo funct
 			ALUOp = 2'b10;
 			ALUSrc = 1'b0;
+			Jump = 1'b0;
 			end
 
 		//Load word
@@ -42,6 +43,7 @@ module Control_Unit(
 				ALUOp = 2'b00;
 				//Se conecta al mux de 32 bits que selecciona entre rt(DR2) o el inmediato extendido
 				ALUSrc = 1'b01;
+				Jump = 1'b0;
 			end
 		//Store word
 			6'd43: begin
@@ -56,6 +58,7 @@ module Control_Unit(
 				ALUOp = 2'b00;
 				//Se conecta al mux de 32 bits que selecciona entre rt(DR2) o el inmediato extendido
 				ALUSrc = 1'b01;
+				Jump = 1'b0;
 			end
 
 		//Branch equal
@@ -68,21 +71,46 @@ module Control_Unit(
 				MemToReg = 1'b0;
 				ALUOp = 2'b01;
 				ALUSrc = 1'b0;
+				Jump = 1'b0;
 			end
 		
 		//J
 			6'd2: begin
-					RegDst = 1'b0;
-					RegWrite = 1'b0;
-					Branch = 1'b0;
-					MemWrite = 1'b0;
-					MemRead = 1'b0;
-					MemToReg = 1'b0;
-					ALUOp = 2'b00;
-					ALUSrc = 1'b0;
-					Jump = 1'b1;
-				end
-			
+				RegDst = 1'b0;
+				RegWrite = 1'b0;
+				Branch = 1'b0;
+				MemWrite = 1'b0;
+				MemRead = 1'b0;
+				MemToReg = 1'b0;
+				ALUOp = 2'b00;
+				ALUSrc = 1'b0;
+				Jump = 1'b1;
+			end
+		//ADDI
+			6'd9: begin
+				RegDst = 1'b0;
+				RegWrite = 1'b1;
+				Branch = 1'b0;
+				MemWrite = 1'b0;
+				MemRead = 1'b0;
+				MemToReg = 1'b0;
+				ALUOp = 2'b00;
+				ALUSrc = 1'b1;
+				Jump = 1'b0;
+			end
+		//ORI
+			6'd13: begin
+				RegDst = 1'b0;
+				RegWrite = 1'b1;
+				Branch = 1'b0;
+				MemWrite = 1'b0;
+				MemRead = 1'b0;
+				MemToReg = 1'b0;
+				ALUOp = 2'b11;
+				ALUSrc = 1'b1;
+				Jump = 1'b0;
+			end
+
 			default: begin
 			RegDst = 1'b0;
 			RegWrite = 1'b0;

@@ -76,6 +76,15 @@ module MIPS_DPT(
     //MUX32 BRANCH wires
     wire [31:0] BRANCH_DIR;
 
+    wire [31:0] ZERO_EXTEND_OUT;
+    wire [31:0] IMM_OUT;
+
+    assign IMM_OUT = (opcode == 6'd13)
+               ? ZERO_EXTEND_OUT
+               : SIGN_EXTEND_OUT;
+
+    assign ZERO_EXTEND_OUT = {16'b0, inm};
+
     //Compuerta AND
     wire branch_signal = CU_Branch & Zero;
 
@@ -172,7 +181,7 @@ module MIPS_DPT(
     MUX_BIN_32B mux_aluSrc(
         .Control_Signal(CU_ALUSrc),
         .data0(DR2_W),
-        .data1(SIGN_EXTEND_OUT),
+        .data1(IMM_OUT),
         .dataOut(MUX_ALUSRC_OUT)
     );
 

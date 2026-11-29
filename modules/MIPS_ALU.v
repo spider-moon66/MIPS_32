@@ -15,7 +15,7 @@ always @*
 			4'd1: ALUOut <= A | B;
 			4'd2: ALUOut <= A + B;
 			4'd6: ALUOut <= A - B;
-			4'd7: ALUOut <= A<B?1:0;
+			4'd7: ALUOut <= ($signed(A) < $signed(B)) ? 32'd1 : 32'd0;
 			4'd12: ALUOut <= ~(A | B);
 			default: ALUOut <= 0;
 		endcase

@@ -26,6 +26,11 @@ module ALU_CTRL(
 					default: aluOP <= 0;
 				endcase
 			end
+		//ORI
+			2'b11: begin
+				aluOP <= 4'd1;
+			end
+
 		//Error
 			default : begin
 				aluOP <= 4'b111;
