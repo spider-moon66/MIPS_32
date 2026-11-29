@@ -1,8 +1,8 @@
 module ADDER(
-	input [31:0] PC,
-	output [31:0] ADD_out
+	input [31:0] A,
+	output [31:0] B
 	);
 	
-	assign ADD_out = PC + 32'd4;
+	assign B = A + 32'd4;
 
 endmodule
