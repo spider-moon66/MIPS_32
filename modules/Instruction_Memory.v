@@ -7,8 +7,7 @@ module Instruction_Memory(
 	reg [7:0]mem[0:4095];
 	
 	always @(*) begin
-		//solo vamos a implementar 12 instrucciones
-		if((AR < 48) && (AR[1:0] == 2'b00)) begin
+		if((AR[1:0] == 2'b00)) begin
 			DR[31:24] = mem[AR];
             DR[23:16] = mem[AR + 1];
             DR[15:8] = mem[AR + 2];
