@@ -7,18 +7,16 @@ module ALU_CTRL(
 		case (Control_Signal)
 		//siempre suma (lw/sw)
 			2'b00 : begin
-				aluOP >= 4'b0010;
+				aluOP <= 4'd2;
 			end
 		//siempre resta (beq)
 			2'b01 : begin
-				
+				aluOP <= 4'd6;
 			end
 		//tipo R (consulta funct)
 			2'b10: begin 
 				case (funct)
-				/*Nota: las operaciones de la alu se determinan de acuerdo al campo funct, 
-				en esta implementación no hay una relación algebraica entre funct y aluOP, 
-				es una convención educativa ampliamente documentada*/
+				/*las operaciones de la alu se determinan de acuerdo al campo funct*/
 					6'h20: aluOP <= 4'd2; //ADD
 					6'h22: aluOP <= 4'd6; //SUB
 					6'h24: aluOP <= 4'd0; //AND
